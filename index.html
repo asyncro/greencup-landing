@@ -300,6 +300,16 @@ footer img{width:120px;margin:0 auto 16px}
 const bars=document.querySelectorAll('.bar');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';io.unobserve(e.target)}}),{threshold:.4});
 bars.forEach(b=>io.observe(b));
+// 전화번호 자동 하이픈 (010-1234-5678 / 02-123-4567 형식)
+document.querySelector('input[name=phone]').addEventListener('input',e=>{
+ const d=e.target.value.replace(/\D/g,'').slice(0,11);
+ const a=d.startsWith('02')?2:3;            // 지역/통신 앞자리 길이
+ const m=d.length>=a+8?4:3;                 // 가운데 자리: 전체가 꽉 차면 4자리, 아니면 3자리
+ let out=d.slice(0,a);
+ if(d.length>a) out+='-'+d.slice(a,a+m);
+ if(d.length>a+m) out+='-'+d.slice(a+m);
+ e.target.value=out;
+});
 // 신청 폼 → 구글 시트 (Apps Script 웹 앱 주소를 아래에 붙여넣으세요)
 const SCRIPT_URL='';
 document.getElementById('f').addEventListener('submit',async e=>{
